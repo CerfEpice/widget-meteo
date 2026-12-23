@@ -59,6 +59,25 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .w .bg{display:none}
 #c2{margin-left:-14px}
 canvas{-webkit-mask-image:linear-gradient(transparent 6%,#000 22%,#000 66%,transparent 84%);mask-image:linear-gradient(transparent 6%,#000 22%,#000 66%,transparent 84%)}
+.sc{transition:opacity .5s,transform .5s,visibility .5s}
+#glass{position:absolute;left:0;top:0;width:420px;height:448px;z-index:3;pointer-events:none;-webkit-mask-image:none;mask-image:none}
+.stage{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.toggles{position:relative;z-index:2;display:flex;gap:12px;margin:14px 14px 0}
+.toggles button{flex:1;height:46px;border-radius:23px;font-size:15px;font-weight:700;background:#fff;color:#14161b;border:3px solid #2563d9}
+.toggles #move{border-color:#7b46c9}
+.toggles #sound.yes{background:#2563d9;color:#fff}.toggles #move.yes{background:#7b46c9;color:#fff}
+.trip{display:flex;justify-content:space-between;align-items:center;height:32px}.trip h2{margin:0}
+#back{height:32px;padding:0 14px;border-radius:16px;background:#14161b;color:#fff;font-size:14px;font-weight:700}
+body.w-n #back,body.w-o #back{background:#fff;color:#14161b}
+#back[hidden]{display:none}
+#when{display:block;font-size:22px;margin-top:4px}
+#range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 0;background:transparent}
+#range::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffb02e,#4aa8ff,#2e3a75)}
+#range::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid #ff9500;box-shadow:0 2px 8px #0005}
+.ends{display:flex;justify-content:space-between;font-size:12px;font-weight:600;opacity:.7}
+.hr,.day{cursor:pointer}
+.labo2 button{width:calc(50% - 5px);height:44px;margin:0 10px 10px 0;border-radius:22px;color:#fff;font-size:14px;font-weight:700;vertical-align:top}
+.labo2 button:nth-of-type(2n){margin-right:0}
 #flash{position:fixed;inset:0;z-index:5}
 .now{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 22px}
 .now b{display:block;font-size:76px;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
@@ -93,7 +112,7 @@ footer a{color:inherit}
 </style></head><body class="w-s">
 <div id="sky"><i id="ss"></i><i id="sc"></i><i id="sp"></i><i id="sv"></i><i id="sg"></i><i id="so"></i><i id="sn"></i></div>
 <header><div><b id="title">Météo</b><span id="time">Je cherche ta météo…</span><button id="loc" hidden></button><small id="help" hidden>Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari</small></div><button id="try">Essai</button></header>
-<div class="stage">
+<div class="stage"><canvas id="glass" width="840" height="896"></canvas>
 <div class="w">
 <div class="bg" id="bs"></div><div class="bg" id="bp"></div><div class="bg" id="bn"></div>
 <div class="bg" id="bc"></div><div class="bg" id="bv"></div><div class="bg" id="bg"></div><div class="bg" id="bo"></div>
@@ -140,6 +159,8 @@ footer a{color:inherit}
 </div>
 </div>
 <div class="now"><div><b id="temp">–</b><span id="info"></span><span id="more"></span></div><button id="act"></button></div>
+<div class="toggles"><button id="sound">Son : non</button><button id="move">Mouvements : non</button></div>
+<section class="card"><div class="trip"><h2>Voyage dans la journée</h2><button id="back" hidden>Revenir</button></div><b id="when">Maintenant</b><input id="range" type="range" min="0" max="23" value="0" aria-label="Heure"><div class="ends"><span>Maintenant</span><span>Dans 23 h</span></div></section>
 <section class="card"><h2>Avant de sortir</h2><div id="tips"></div></section>
 <section class="card"><h2>Heure par heure</h2><div id="hours"></div></section>
 <section class="card"><h2>Les 7 prochains jours</h2><div id="days"></div></section>
@@ -149,6 +170,7 @@ footer a{color:inherit}
 <section class="card"><h2>Lever du soleil</h2><b id="mUp">–</b><span>aujourd'hui</span></section>
 <section class="card"><h2>Coucher du soleil</h2><b id="mDown">–</b><span>aujourd'hui</span></section>
 </div>
+<section class="card labo2"><h2>Boutons de test</h2><button id="tShake" style="background:#d93a3a">Secouer</button><button id="tGlass" style="background:#7b46c9">Couvrir l'écran</button><button id="tLeft" style="background:#2563d9">Pencher à gauche</button><button id="tRight" style="background:#0f8f75">Pencher à droite</button><button id="tDay" style="background:#b45a00">Défiler la journée</button></section>
 <footer>Données météo : <a href="https://open-meteo.com/">Open-Meteo.com</a></footer>
 <script>
 const $=i=>document.getElementById(i),w=document.querySelector('.w'),act=$('act'),u=$('u'),c=document.querySelector('canvas').getContext('2d');
@@ -240,7 +262,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.033);last=now;
 const ID={soleil:'s',nuages:'c',pluie:'p',vent:'v',neige:'g',orage:'o',nuit:'n'},ORDER=['s','c','p','v','g','o','n'];
 const WORD={s:'Grand soleil',c:'Nuageux',p:'Pluie',v:'Vent fort',g:'Neige',o:'Orage',n:'Nuit claire'};
 const SHORT={s:'Soleil',c:'Nuages',p:'Pluie',v:'Vent',g:'Neige',o:'Orage',n:'Nuit'};
-let data=null,place='',testing=null,failed=false;
+let travel=null,data=null,place='',testing=null,failed=false;
 const num=x=>Math.round(x)+'\u00b0';
 function keyOf(code,wind,day){return code>=95?'o':(code>=71&&code<=77)||code==85||code==86?'g':(code>=51&&code<=67)||(code>=80&&code<=82)?'p':wind>=40?'v':!day?'n':code>=2?'c':'s'}
 const fmt=(t,o)=>new Intl.DateTimeFormat('fr-FR',Object.assign({timeZone:data.timezone},o)).format(new Date(t*1000));
@@ -267,9 +289,14 @@ function ui(){
  if(!data){$('info').textContent=testing?WORD[testing]:'';$('time').textContent=failed?'Météo indisponible':'Je cherche ta météo…';return}
  const c=data.current,D=data.daily,d=dayNow();
  $('title').textContent=place||'Chez toi';
+ if(travel){const H=data.hourly,j=travel.h,n=travel.d;
+  $('info').textContent=k=='n'&&H.weather_code[j]>=2?'Nuit nuageuse':WORD[k];
+  if(j!=null){$('time').textContent=fmt(H.time[j],{weekday:'long',day:'numeric',month:'long'})+' · '+hm(H.time[j]);$('temp').textContent=num(H.temperature_2m[j]);$('more').textContent='Ressenti '+num(H.apparent_temperature[j])}
+  else{$('time').textContent=fmt(D.time[n],{weekday:'long',day:'numeric',month:'long'});$('temp').textContent=num(D.temperature_2m_max[n]);$('more').textContent='Mini '+num(D.temperature_2m_min[n])+' · maxi '+num(D.temperature_2m_max[n])}
+  return}
  $('time').textContent=fmt(Date.now()/1000,{weekday:'long',day:'numeric',month:'long'})+' · '+hm(Date.now()/1000);
  $('temp').textContent=num(c.temperature_2m);
- $('info').textContent=testing?'Essai : '+WORD[testing]:WORD[k];
+ $('info').textContent=testing?'Essai : '+WORD[testing]:k=='n'&&c.weather_code>=2?'Nuit nuageuse':WORD[k];
  $('more').textContent='Ressenti '+num(c.apparent_temperature)+' · '+num(D.temperature_2m_min[d])+' / '+num(D.temperature_2m_max[d])}
 function lists(){const H=data.hourly,D=data.daily,i=hourNow(),d=dayNow();
  $('tips').innerHTML=tips().map(t=>'<div class="tip">'+img(t[0])+'<span>'+t[1]+'</span></div>').join('');
@@ -283,7 +310,7 @@ function lists(){const H=data.hourly,D=data.daily,i=hourNow(),d=dayNow();
  $('mWind').textContent=Math.round(data.current.wind_speed_10m);
  $('mUp').textContent=hm(D.sunrise[d]);$('mDown').textContent=hm(D.sunset[d])}
 const realKey=()=>keyOf(data.current.weather_code,data.current.wind_speed_10m,data.current.is_day);
-function show(fresh){lists();if(!testing&&(fresh||realKey()!=k))scene(realKey());else ui()}
+function show(fresh){lists();if(!testing&&!travel&&(fresh||realKey()!=k))scene(realKey());else ui()}
 let busy=false,shown=false,queued=null,lastPos=null,why='';
 async function load(lat,lon,paris){if(busy){if(!paris)queued=[lat,lon];return}busy=true;try{
  const at='latitude='+lat.toFixed(2)+'&longitude='+lon.toFixed(2);
@@ -303,4 +330,126 @@ $('try').onclick=()=>{const i=testing?ORDER.indexOf(testing):-1;testing=ORDER[i+
 const asked=ID[new URLSearchParams(location.search).get('s')];testing=asked||null;
 scene(asked||'s');requestAnimationFrame(frame);
 locate();setTimeout(()=>{if(!data&&!lastPos){if(!why)reason('Position en attente');load(48.86,2.35,true)}},9000);setInterval(locate,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
+/* ---------- interactions: travel in time, motion, gestures, sounds, test bench ---------- */
+(()=>{
+const stage=document.querySelector('.stage'),q=s=>[...document.querySelectorAll(s)],top0=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* time travel */
+let player=null;
+const open_=()=>{if((k=='p'||k=='n')&&!done){done=true;paint()}};
+function goKey(key){if(key!=k)scene(key);else ui();open_()}
+function go(t){
+ testing=null;travel=t;
+ if(!data)return;
+ if(!t){$('range').value=0;goKey(realKey());label();return}
+ const H=data.hourly,D=data.daily;
+ goKey(t.h!=null?keyOf(H.weather_code[t.h],H.wind_speed_10m[t.h],H.is_day[t.h]):keyOf(D.weather_code[t.d],D.wind_speed_10m_max[t.d],1));
+ label()}
+function label(){
+ let s='Maintenant';
+ if(travel&&travel.h!=null){const t=data.hourly.time[travel.h];s=(fmt(t,{day:'numeric'})==fmt(Date.now()/1000,{day:'numeric'})?'Aujourd\u2019hui':'Demain')+' à '+fmt(t,{hour:'2-digit'})}
+ else if(travel){const t=data.daily.time[travel.d];s=fmt(t,{weekday:'long',day:'numeric'})}
+ $('when').textContent=s[0].toUpperCase()+s.slice(1);$('back').hidden=!travel}
+const toHour=n=>{if(!data)return;$('range').value=n;go(n?{h:hourNow()+n}:null)};
+const stop=()=>{clearInterval(player);player=null;$('tDay').textContent='Défiler la journée'};
+$('range').oninput=e=>{stop();toHour(+e.target.value)};
+$('back').onclick=()=>{stop();go(null)};
+$('try').addEventListener('click',()=>{stop();travel=null;$('range').value=0;if(data){lists();ui()}label()},true);
+$('hours').onclick=e=>{const h=e.target.closest('.hr');if(!h)return;stop();toHour(q('.hr').indexOf(h));top0()};
+$('days').onclick=e=>{const d=e.target.closest('.day');if(!d)return;stop();const n=q('.day').indexOf(d);$('range').value=0;go(n?{d:dayNow()+n}:null);top0()};
+
+/* glass: rain drops and snow that settle on the screen, wiped with a finger */
+const glass=$('glass'),g=glass.getContext('2d');let stuck=[],sparks=[],next=0;
+const wet=()=>k=='p'||k=='o',snowy=()=>k=='g';
+function addStuck(){stuck.push({x:20+Math.random()*380,y:40+Math.random()*320,r:snowy()?5+Math.random()*7:4+Math.random()*7,snow:snowy()})}
+function wipe(x,y){const before=stuck.length;stuck=stuck.filter(d=>Math.hypot(d.x-x,d.y-y)>38+d.r);return before-stuck.length}
+function burst(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=40+Math.random()*120;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,col,r:1.5+Math.random()*2.5})}}
+function drawGlass(dt){
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,420,448);
+ if(!wet()&&!snowy())stuck=[];else{stuck=stuck.filter(d=>d.snow==snowy());next-=dt;if(next<0&&stuck.length<(snowy()?26:22)){next=snowy()?.5:.6;addStuck()}}
+ for(const d of stuck){g.beginPath();g.ellipse(d.x,d.y,d.r,d.snow?d.r*.8:d.r*1.15,0,0,7);
+  const gr=g.createRadialGradient(d.x-d.r*.3,d.y-d.r*.4,0,d.x,d.y,d.r*1.2);
+  if(d.snow){gr.addColorStop(0,'#fff');gr.addColorStop(.7,'#ffffffe6');gr.addColorStop(1,'#dce8ff00')}else{gr.addColorStop(0,'#ffffffcc');gr.addColorStop(.5,'#9cc4ff55');gr.addColorStop(1,'#4a70d699')}
+  g.fillStyle=gr;g.fill()}
+ for(let i=sparks.length;i--;){const p=sparks[i];p.t+=dt;if(p.t>.8){sparks.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.95;p.vy*=.95;
+  g.globalAlpha=1-p.t/.8;g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.globalAlpha=1}}
+
+/* gestures on the scene */
+let down=null,spin=0,spinV=0,gust=0,gustV=0,back=null;
+const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+stage.addEventListener('pointerdown',e=>{const[x,y]=at(e);down={x,y,lx:x,ly:y,t:performance.now(),far:0};wipe(x,y)});
+stage.addEventListener('pointermove',e=>{if(!down)return;const[x,y]=at(e),dx=x-down.lx,dy=y-down.ly;down.lx=x;down.ly=y;down.far=Math.max(down.far,Math.hypot(x-down.x,y-down.y));
+ if(wipe(x,y))sfx.swish();
+ if(k=='g')for(const f of flakes){if(Math.hypot(f.x*1.4-x,f.y*1.4-y)<60){f.vx+=dx*9;f.vy+=dy*9}}
+ if(k=='s')spinV+=dx*3;
+ if(k=='v')gustV+=dx*5});
+function release(e){if(!down)return;const d=down;down=null;const[x,y]=e.type=='pointerup'?at(e):[d.lx,d.ly],speed=(x-d.x)/Math.max(30,performance.now()-d.t);
+ if(k=='c'&&Math.abs(speed)>.45&&!done){act.click();sfx.whoosh();clearTimeout(back);back=setTimeout(()=>{if(k=='c'&&done)act.click()},3200)}
+ if(k=='n'&&d.far<14&&e.type=='pointerup'){burst(x,y,'#ffe9a0',18);sfx.chime()}}
+stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);
+
+/* shake and tilt */
+let tilt=0,aim=0,sensed=0,lastShake=0,jolt=0;
+function shaken(){if(performance.now()-lastShake<1100)return;lastShake=performance.now();jolt=1;
+ if(wet()){stuck.forEach(d=>burst(d.x,d.y,'#8fb4ff',3));stuck=[]}
+ if(k!='p'){if(snowy()){stuck.forEach(d=>burst(d.x,d.y,'#fff',3));stuck=[]}act.click()}
+ sfx.whoosh()}
+const onTilt=e=>{if(e.gamma!=null)sensed=Math.max(-1,Math.min(1,e.gamma/35))};
+const onMove=e=>{const a=e.acceleration;if(a&&Math.hypot(a.x||0,a.y||0,a.z||0)>16)shaken()};
+let moving=false;
+$('move').onclick=async()=>{
+ if(moving){moving=false;sensed=0;removeEventListener('deviceorientation',onTilt);removeEventListener('devicemotion',onMove)}
+ else{try{const asks=[window.DeviceMotionEvent,window.DeviceOrientationEvent].filter(E=>E&&E.requestPermission).map(E=>E.requestPermission());
+   if((await Promise.all(asks)).some(r=>r!='granted'))throw 0;
+   moving=true;addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onMove)}catch(e){$('move').textContent='Mouvements refusés';return}}
+ $('move').textContent=moving?'Mouvements : oui':'Mouvements : non';$('move').classList.toggle('yes',moving)};
+
+/* sounds, all made on the spot */
+let ac=null,on=false,bed,lp,hp,vol,heard='',wait=0,flash=-1e9;
+function tone(f0,f1,len,v,type='sine',after=0){if(!on)return;const t=ac.currentTime+after,o=ac.createOscillator(),a=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.01);a.gain.exponentialRampToValueAtTime(.001,t+len);
+ o.connect(a).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
+function noise(freq,len,v){if(!on)return;const t=ac.currentTime,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),a=ac.createGain();s.buffer=bed.buffer;fl.type='lowpass';fl.frequency.value=freq;
+ a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl).connect(a).connect(ac.destination);s.start(t,Math.random());s.stop(t+len)}
+const sfx={swish:()=>{if(on&&ac.currentTime>flash){flash=ac.currentTime+.12;noise(2500,.12,.12)}},whoosh:()=>noise(700,.6,.5),
+ chime:()=>[1320,1760,2640].forEach((f,i)=>tone(f,f,.7,.09,'sine',i*.09))};
+const AMB={s:[2500,20,0],c:[420,20,.12],p:[5200,500,.16],v:[520,60,.34],g:[300,20,.09],o:[3800,200,.2],n:[900,20,.02]};
+function setup(){ac=new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';
+ const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;lp=ac.createBiquadFilter();lp.type='lowpass';hp=ac.createBiquadFilter();hp.type='highpass';vol=ac.createGain();vol.gain.value=0;
+ bed.connect(lp).connect(hp).connect(vol).connect(ac.destination);bed.start()}
+$('sound').onclick=()=>{if(!ac)setup();on=!on;heard='';if(on)ac.resume();else ac.suspend();$('sound').textContent=on?'Son : oui':'Son : non';$('sound').classList.toggle('yes',on)};
+let zapSeen=zap;
+function listen(dt,now){if(!on)return;const[cut,low,v]=AMB[k],t=ac.currentTime;
+ if(heard!=k){heard=k;lp.frequency.setTargetAtTime(cut,t,.3);hp.frequency.setTargetAtTime(low,t,.3);wait=.4}
+ vol.gain.setTargetAtTime(k=='v'?v*(.65+.35*Math.sin(now/900)*Math.sin(now/370)):v,t,.3);
+ if(zap!=zapSeen){zapSeen=zap;if(k=='o'){noise(160,2.2,1);noise(900,.3,.5)}}
+ wait-=dt;if(wait>0)return;
+ if(k=='s'){const f=2400+Math.random()*1400;for(let i=0;i<3;i++)tone(f,f*1.35,.09,.06,'sine',i*.13);wait=1.2+Math.random()*2.5}
+ else if(k=='n'){for(let i=0;i<4;i++)tone(4300,4300,.045,.05,'sine',i*.07);wait=.7+Math.random()*.5}
+ else if(wet()){const f=900+Math.random()*1500;tone(f,f*.6,.05,.04);wait=.08+Math.random()*.2}
+ else if(k=='g'){tone(1900,1900,1.2,.02);wait=3+Math.random()*4}
+ else wait=1}
+document.addEventListener('visibilitychange',()=>{if(ac&&on){document.hidden?ac.suspend():ac.resume()}});
+
+/* one loop for everything that moves on top of the scene */
+let prev=performance.now(),shownK='';
+function tick(now){const dt=Math.min((now-prev)/1000,.033);prev=now;
+ tilt+=((aim||sensed)-tilt)*Math.min(1,dt*5);
+ if(Math.abs(tilt)>.02){for(const d of drops)d.x=(d.x+tilt*170*dt+340)%340;for(const d of hits)d.x=(d.x+tilt*120*dt+300)%300;for(const f of flakes)f.x=(f.x+tilt*90*dt+300)%300}
+ jolt*=Math.pow(.05,dt);
+ const sc=$(k);sc.style.translate=(tilt*20+Math.sin(now/40)*14*jolt)+'px 0';sc.style.rotate=(tilt*7)+'deg';
+ spinV*=Math.pow(.3,dt);spin=(spin+spinV*dt)%360;$('rays').style.rotate=spin+'deg';
+ gustV+=(-gust*30-gustV*5)*dt;gust+=gustV*dt;q('.lf').forEach((l,i)=>l.style.translate=(gust*(1+i*.3)+tilt*60)+'px 0');
+ drawGlass(dt);listen(dt,now);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* test bench */
+const lean=v=>{aim=v;top0();setTimeout(()=>aim=0,2600)};
+$('tShake').onclick=()=>{top0();setTimeout(()=>{lastShake=0;shaken()},500)};
+$('tLeft').onclick=()=>lean(-1);$('tRight').onclick=()=>lean(1);
+$('tGlass').onclick=()=>{if(!wet()&&!snowy()){stop();travel=null;testing='p';scene('p')}top0();for(let i=0;i<24;i++)addStuck()};
+$('tDay').onclick=()=>{if(player)return stop();if(!data)return;let n=0;top0();$('tDay').textContent='Arrêter';toHour(0);player=setInterval(()=>{if(++n>23){stop();go(null)}else toHour(n)},700)};
+})();
+
 </script></body></html>
