@@ -110,6 +110,7 @@ body.w-n .bar,body.w-o .bar{background:#ffffff2e}
 footer{font-size:12px;font-weight:500;opacity:.6;text-align:center;margin-top:18px}
 footer a{color:inherit}
 #s{translate:0 13px}#c{translate:0 6px}#p{translate:0 14px}#v{translate:0 10px}#o{translate:0 32px}#n{translate:0 29px}
+#uv,#inv{display:none}#u{margin-top:-48px}.zz{filter:drop-shadow(0 0 1.5px #fff)}
 </style></head><body class="w-s">
 <div id="sky"><i id="ss"></i><i id="sc"></i><i id="sp"></i><i id="sv"></i><i id="sg"></i><i id="so"></i><i id="sn"></i></div>
 <header><div><b id="title">Météo</b><span id="time">Je cherche ta météo…</span><button id="loc" hidden></button><small id="help" hidden>Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari</small></div><button id="try">Essai</button></header>
@@ -119,20 +120,21 @@ footer a{color:inherit}
 <div class="bg" id="bc"></div><div class="bg" id="bv"></div><div class="bg" id="bg"></div><div class="bg" id="bo"></div>
 <canvas width="1260" height="1621"></canvas>
 <div class="sc" id="s">
- <img id="rays" src="hd/tokyo_rays.webp" style="left:20px;top:45px;width:260px" alt="">
- <img id="sun" src="hd/tokyo_happy.webp" style="left:20px;top:45px;width:260px" alt="Soleil">
+ <img id="rays" src="hd/k_sun_rays.webp" style="left:30px;top:50px;width:240px" alt="">
+ <img id="sun" src="hd/k_sun_neutre.webp" style="left:30px;top:50px;width:240px" alt="Soleil">
  <img id="gl" src="hd/glasses.webp" style="left:56px;top:77px;width:188px" alt="Lunettes">
 </div>
-<div class="sc" id="p"><div class="u" id="u" role="img" aria-label="Parapluie"></div></div>
+<div class="sc" id="p"><div class="u" id="u" role="img" aria-label="Parapluie"></div><img id="tp" src="hd/k_br_pluie.webp" style="left:68px;top:157px;width:164px" alt="Tokyo sous la pluie"></div>
 <div class="sc" id="c" style="touch-action:pan-y">
-<img class="r2" src="hd/tokyo_rays.webp" style="left:45px;top:14px;width:210px" alt="">
- <img class="s2" src="hd/tokyo_grumpy.webp" style="left:45px;top:14px;width:210px" alt="Soleil">
+<img class="r2" src="hd/k_sun_rays.webp" style="left:50px;top:16px;width:200px" alt="">
+ <img class="s2" src="hd/k_sun_colere.webp" style="left:50px;top:16px;width:200px" alt="Soleil">
  <img id=c1 src="hd/cloud.webp" style="left:-22px;top:104px;width:200px" alt="Nuage">
 <img id=c2 src="hd/cloud.webp" style="left:96px;top:128px;width:240px" alt="">
 <img id=c3 src="hd/cloud.webp" style="left:0;top:176px;width:200px" alt="">
 </div>
 <div class="sc" id="v">
 <div class="u" id="uv"></div><img id=inv src="hd/inv.webp" style="left:24px;top:64px;width:280px;opacity:0" alt="Parapluie retourné">
+<img id="tvs" src="hd/k_br_swirl.webp" style="left:0px;top:40px;width:300px" alt=""><img id="tvp" src="hd/k_br_petals.webp" style="left:0px;top:40px;width:300px" alt=""><img id="tvn" src="hd/k_br_neutre.webp" style="left:0px;top:40px;width:300px" alt="Tokyo"><img id="tv" src="hd/k_br_vent.webp" style="left:6px;top:29px;width:324px" alt="Tokyo ébouriffé">
 <img class=lf src="hd/leaf.webp" style="left:0;top:0;width:62px" alt="">
 <img class=lf src="hd/leaf2.webp" style="left:0;top:0;width:46px" alt="">
 <img class=lf src="hd/leaf.webp" style="left:0;top:0;width:54px" alt="">
@@ -143,11 +145,11 @@ footer a{color:inherit}
 <div id="man" role="img" aria-label="Tokyo en bonhomme de neige" style="position:absolute;left:10px;top:36px;width:280px;height:280px;background:url(hd/sheet_s.webp) 0 0/1120px 1120px;transform-origin:50% 92%"></div>
 </div>
 <div class="sc" id="o">
-<img id=bolt src="hd/bolt.webp" style="left:96px;top:176px;width:150px" alt="">
-<img id=dk src="hd/dark.webp" style="left:10px;top:30px;width:280px" alt="Nuage d'orage">
+<img id=bolt src="hd/bolt.webp" style="left:204px;top:100px;width:112px" alt="">
+<img id=dk src="hd/dark.webp" style="left:10px;top:-34px;width:280px" alt="Nuage d'orage"><img id="tos" src="hd/k_br_shiver.webp" style="left:60px;top:135px;width:180px" alt=""><img id="to" src="hd/k_br_peur.webp" style="left:60px;top:135px;width:180px" alt="Tokyo pas rassuré">
 </div>
 <div class="sc" id="n">
- <img id="moon" src="hd/tokyo_moon.webp" style="left:-29px;top:-56px;width:370px" alt="Lune">
+ <img id="moon" src="hd/k_br_lune.webp" style="left:47px;top:28px;width:216px" alt="Tokyo endormi">
  <img class="st" src="hd/star.webp" style="left:30px;top:78px;width:44px" alt="">
  <img class="st" src="hd/star.webp" style="left:38px;top:22px;width:26px" alt="">
  <img class="st" src="hd/star.webp" style="left:224px;top:206px;width:30px" alt="">
@@ -171,13 +173,13 @@ footer a{color:inherit}
 <section class="card"><h2>Lever du soleil</h2><b id="mUp">–</b><span>aujourd'hui</span></section>
 <section class="card"><h2>Coucher du soleil</h2><b id="mDown">–</b><span>aujourd'hui</span></section>
 </div>
-<section class="card labo2"><h2>Boutons de test</h2><button id="tShake" style="background:#d93a3a">Secouer</button><button id="tGlass" style="background:#7b46c9">Couvrir l'écran</button><button id="tLeft" style="background:#2563d9">Pencher à gauche</button><button id="tRight" style="background:#0f8f75">Pencher à droite</button><button id="tDay" style="background:#b45a00">Défiler la journée</button></section>
+<section class="card labo2"><h2>Boutons de test</h2><button id="tShake" style="background:#d93a3a">Secouer</button><button id="tGlass" style="background:#7b46c9">Couvrir l'écran</button><button id="tLeft" style="background:#2563d9">Pencher à gauche</button><button id="tRight" style="background:#0f8f75">Pencher à droite</button><button id="tDay" style="background:#b45a00">Défiler la journée</button><button id="tPet" style="background:#d63d7e">Caresser Tokyo</button><button id="tHat" style="background:#1f7a4d">Chapeau : auto</button></section>
 <footer>Données météo : <a href="https://open-meteo.com/">Open-Meteo.com</a></footer>
 <script>
 const $=i=>document.getElementById(i),w=document.querySelector('.w'),act=$('act'),u=$('u'),c=document.querySelector('canvas').getContext('2d');
 u.style.backgroundImage='url(hd/sheet_f.webp)';
 const M={c:{title:'Avant de sortir',time:'10:00',temp:'16\u00b0',info:'Nuageux',a:'Pousser',b:'Dégagé \u2713'},
- v:{title:'Avant de sortir',time:'15:00',temp:'14\u00b0',info:'Vent 60 km/h',a:'Rafale',b:'Retourné !'},
+ v:{title:'Avant de sortir',time:'15:00',temp:'14\u00b0',info:'Vent 60 km/h',a:'Rafale',b:'Décoiffé !'},
  g:{title:'Couvre-toi',time:'08:00',temp:'-2\u00b0',info:'Neige',a:'Secouer',b:'Reformer'},
  o:{title:'Reste à l’abri',time:'18:00',temp:'18\u00b0',info:'Orage',a:'Éclair',b:'Éclair'},
  s:{title:'Avant de sortir',time:'12:30',temp:'24\u00b0',info:'Grand soleil',a:'Lunettes',b:'Mises \u2713'},
@@ -258,7 +260,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.033);last=now;
   c.strokeStyle=(k=='o'?'rgba(190,210,255,':'rgba(74,112,214,')+d.a*rain+')';c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x-d.l*.09,d.y+d.l);c.stroke()}
  if(night>.01)for(const d of dots){c.fillStyle='rgba(255,255,255,'+night*(.35+.4*Math.sin(now/500+d.p))+')';c.beginPath();c.arc(d.x,d.y,d.r,0,7);c.fill()}
  extra(now,dt);
- water(dt,i,Math.sin(now/900)*2.5+floatY(0)+14);
+ water(dt,i,Math.sin(now/900)*2.5+floatY(0)-34);
  requestAnimationFrame(frame)}
 const ID={soleil:'s',nuages:'c',pluie:'p',vent:'v',neige:'g',orage:'o',nuit:'n'},ORDER=['s','c','p','v','g','o','n'];
 const WORD={s:'Grand soleil',c:'Nuageux',p:'Pluie',v:'Vent fort',g:'Neige',o:'Orage',n:'Nuit claire'};
@@ -439,11 +441,93 @@ function tick(now){const dt=Math.min((now-prev)/1000,.033);prev=now;
  tilt+=((aim||sensed)-tilt)*Math.min(1,dt*5);
  if(Math.abs(tilt)>.02){for(const d of drops)d.x=(d.x+tilt*170*dt+340)%340;for(const d of hits)d.x=(d.x+tilt*120*dt+300)%300;for(const f of flakes)f.x=(f.x+tilt*90*dt+300)%300}
  jolt*=Math.pow(.05,dt);
- const sc=$(k);sc.style.translate=(tilt*20+Math.sin(now/40)*14*jolt)+'px '+({s:13,c:6,p:14,v:10,o:32,n:29}[k]||0)+'px';sc.style.rotate=(tilt*7)+'deg';
+ const sc=$(k);sc.style.translate=(tilt*20+Math.sin(now/40)*14*jolt)+'px '+({s:13,c:6,p:14,v:10,o:32,n:35}[k]||0)+'px';sc.style.rotate=(tilt*7)+'deg';
  spinV*=Math.pow(.3,dt);spin=(spin+spinV*dt)%360;$('rays').style.rotate=spin+'deg';
  gustV+=(-gust*30-gustV*5)*dt;gust+=gustV*dt;q('.lf').forEach((l,i)=>l.style.translate=(gust*(1+i*.3)+tilt*60)+'px 0');
  drawGlass(dt);listen(dt,now);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
+
+/* seasons, petting, Tokyo's advice, flying zZZ */
+const mk=(tag,parent,css,cls)=>{const el=document.createElement(tag);el.style.cssText=css;if(cls)el.className=cls;parent.appendChild(el);return el};
+mk('style',document.head,'').textContent=`
+.wear{position:absolute;pointer-events:none}
+.hat{position:absolute;left:0;top:0;width:100%;pointer-events:none;display:none}
+.zz{position:absolute;pointer-events:none;opacity:0;animation:zz 3.6s ease-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.45)}18%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(16px,-66px) scale(1.15)}}
+#n.awake .zz{animation-play-state:paused;visibility:hidden}
+#say{position:absolute;left:50%;top:17px;transform:translateX(-50%);z-index:5;white-space:nowrap;background:#fff;color:#14161b;font-size:15px;font-weight:700;padding:7px 14px;border-radius:18px;box-shadow:0 4px 14px #0b102a26;pointer-events:none}
+#say:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+#say:empty{display:none}
+.lid{position:absolute;width:36px;height:30px;opacity:0;pointer-events:none;transition:opacity .15s}
+.heart{position:absolute;z-index:6;pointer-events:none;font-size:24px;color:#ff5c8a;animation:heart 1.3s ease-out forwards}
+@keyframes heart{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.2)}}
+.sun-pet{scale:1.04}`;
+/* three flying Z near the right ear */
+for(let i=0;i<3;i++){const z=mk('img',$('n'),'left:222px;top:84px;width:28px;animation-delay:'+i*1.2+'s','zz');z.src='hd/k_z.webp';z.alt=''}
+/* hats: rendered on each head, so they share the picture's frame and follow its movements */
+const wears=[['sun',$('sun')],['sun',document.querySelector('.s2')],['lune',$('moon')],['dark',$('tp')],['dark',$('tvn')],['dark',$('tv')],['dark',$('to')]].map(([who,host])=>{
+ const b=mk('div',host.parentNode,'left:'+host.style.left+';top:'+host.style.top+';width:'+host.style.width+';height:'+host.style.width,'wear');
+ host.after(b);return{who,host,box:b,hat:mk('img',b,'left:-12.5%;top:-12.5%;width:125%','hat')}});
+const manHat=mk('img',$('man'),'','hat');
+let force=null,worn='';
+const today=()=>{const d=new Date(),m=d.getMonth()+1,j=d.getDate();return m==12&&(j==24||j==25)?'santa':m==12&&j==31?'party':''};
+function dress(){const h=force===null?today():force;window.hatOn=!!h;if(h==worn)return;worn=h;
+ for(const[who,el]of[...wears.map(w=>[w.who,w.hat]),['man',manHat]]){el.style.display=h?'block':'none';el.alt='';if(h)el.src='hd/hat_'+who+'_'+h+'.webp'}}
+/* the snowman closes his eyes with two snow lids */
+const lids=[[115,111],[165,110]].map(([x,y])=>{const d=mk('div',$('man'),'left:'+(x-18)+'px;top:'+(y-15)+'px','lid');
+ d.innerHTML='<svg viewBox="0 0 36 30" width="36" height="30"><ellipse cx="18" cy="15" rx="16" ry="14" fill="#eef1fa"/><path d="M7 19Q18 6 29 19" fill="none" stroke="#3a3d4a" stroke-width="4" stroke-linecap="round"/></svg>';return d});
+/* petting */
+for(const n of ['sun_content','sun_souffle','br_wake','br_pluie'])new Image().src='hd/k_'+n+'.webp';
+let petted=0,petTimer=0;
+const faces=[[$('sun'),'sun_content'],[document.querySelector('.s2'),'sun_content'],[$('moon'),'br_wake'],[$('tvn'),'br_pluie'],[$('tv'),'br_pluie'],[$('to'),'br_pluie']].map(([el,pet])=>({el,pet:'hd/k_'+pet+'.webp',normal:el.getAttribute('src')}));
+function purr(){if(!on)return;const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),f=ac.createBiquadFilter(),a=ac.createGain(),d=ac.createGain();
+ o.type='sawtooth';o.frequency.value=58;l.frequency.value=23;d.gain.value=.3;f.type='lowpass';f.frequency.value=420;
+ a.gain.value=.32;l.connect(d).connect(a.gain);const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+.25);out.gain.setValueAtTime(1,t+1.5);out.gain.linearRampToValueAtTime(0,t+2);
+ o.connect(f).connect(a).connect(out).connect(ac.destination);o.start(t);l.start(t);o.stop(t+2.05);l.stop(t+2.05)}
+function headOf(){const r=el=>el.getBoundingClientRect(),s=r(stage),at_=(el,fy,fr)=>{const b=r(el);return[b.left+b.width*.5-s.left,b.top+b.height*fy-s.top,b.width*fr]};
+ const h={s:['sun',.5,.32],c:['.s2',.5,.32],n:['moon',.55,.36],p:['tp',.55,.36],v:['tvn',.55,.34],o:['to',.55,.36]}[k];
+ if(h)return at_(h[0][0]=='.'?faces[1].el:$(h[0]),h[1],h[2]);
+ return k=='g'&&melt<.05?at_($('man'),.45,.34):null}
+function unpet(){petted=0;for(const f of faces)f.el.src=f.normal;for(const l of lids)l.style.opacity=0;$('n').classList.remove('awake');advise()}
+function pet(){const h=headOf();if(!h)return;clearTimeout(petTimer);petted=1;petTimer=setTimeout(unpet,2200);
+ for(const f of faces)f.el.src=f.pet;
+ if(k=='g')for(const l of lids)l.style.opacity=1;
+ if(k=='n'){$('n').classList.add('awake');$('say').textContent='Mmh\u2026 je dormais.';return}
+ $('say').textContent='Prrrr\u2026';purr();
+ for(let i=0;i<5;i++){const s=mk('span',stage,'left:'+(h[0]-12+(i-2)*34)+'px;top:'+(h[1]-h[2]*.7+Math.abs(i-2)*16)+'px;animation-delay:'+i*.12+'s;opacity:0','heart');s.textContent='\u2665';setTimeout(()=>s.remove(),2100)}}
+stage.addEventListener('pointerup',e=>{if(!down||down.far>14)return;const h=headOf(),[x,y]=at(e);if(h&&Math.hypot(x-h[0],y-h[1])<h[2])pet()},true);
+/* Tokyo's advice, above the scene */
+const say=mk('div',stage,'');say.id='say';
+function advise(){if(petted)return;let t='';
+ if(data){const H=data.hourly,c=data.current,i=travel&&travel.h!=null?travel.h:hourNow();
+  const feel=travel&&travel.h!=null?H.apparent_temperature[i]:travel?data.daily.temperature_2m_min[travel.d]:c.apparent_temperature;
+  const later=!travel&&!testing&&Math.max(...H.precipitation_probability.slice(i,i+12).map(x=>x||0))>=50;
+  t=k=='o'?'Orage ! On reste au chaud.':k=='g'?'\u00c9charpe obligatoire !':k=='p'?'Prends ton parapluie !':k=='v'?'Accroche-toi, \u00e7a souffle !':k=='n'?'Chut\u2026 je dors.'
+   :later?'Pluie plus tard : parapluie !':feel<=3?'\u00c9charpe et gants, \u00e7a pince !':feel<=12?'Mets une veste chaude.':feel>=26?'Pense \u00e0 boire de l\u2019eau.':k=='s'?'Belle journ\u00e9e, profite !':'Quelques nuages, rien de grave.'}
+ if(say.textContent!=t)say.textContent=t}
+/* the wind and the storm move him; he blows the clouds away */
+let puff=false;
+function moods(){const now=performance.now(),blow=k=='c'&&done&&!petted;
+ if(blow!=puff){puff=blow;if(!petted)faces[1].el.src=blow?'hd/k_sun_souffle.webp':faces[1].normal}
+ const push=k=='v'?lean:0,w=Math.sin(now/70)*1.2+Math.sin(now/310)*2.4;
+  /* calm and combed at rest; the gust ruffles him */
+ const wild=done&&k=='v'||Math.abs(push)>.12||Math.abs(gust)>6;
+ for(const id of['tvn','tv']){const el=$(id),on=(id=='tv')==wild,a=wears.find(x=>x.host==el);
+  el.style.visibility=on?'':'hidden';if(a)a.box.style.visibility=on?'':'hidden';
+  el.style.rotate=(push*13+w*(wild?1:.35))+'deg';el.style.transform='translateX('+(push*26+gust*.6)+'px)'}
+ $('tvs').style.transform='translate('+(Math.sin(now/260)*4+push*60)+'px,'+Math.sin(now/400)*3+'px)';
+ $('tvp').style.transform='translate('+(Math.sin(now/520)*9+push*90)+'px,'+Math.sin(now/330)*7+'px)';
+ const z=now-zap,fear=k=='o'&&z<700?1-z/700:0,tr=Math.sin(now/28)*(.7+fear*5);
+ $('to').style.transform='translate('+tr+'px,'+(-Math.sin(Math.PI*Math.min(1,z/420))*22*(z<420?1:0))+'px)';
+ $('tos').style.transform='translate('+Math.sin(now/45)*3+'px,0)';}
+function seasons(){moods();dress();advise();
+ for(const w of wears){w.box.style.transform=w.host.style.transform;w.box.style.translate=w.host.style.translate}
+ manHat.style.translate='0 '+melt*120+'px';if(melt>.02)for(const l of lids)l.style.opacity=0;
+ requestAnimationFrame(seasons)}
+requestAnimationFrame(seasons);
+$('tPet').onclick=()=>{if(!headOf()){stop();travel=null;testing='s';scene('s')}top0();setTimeout(pet,600)};
+const HATS=[null,'santa','party',''],HATNAME=['auto','No\u00ebl','31 d\u00e9c.','sans'];let hi=0;
+$('tHat').onclick=()=>{hi=(hi+1)%4;force=HATS[hi];$('tHat').textContent='Chapeau : '+HATNAME[hi];if(!k){stop();travel=null;testing='s';scene('s')}top0()};
 
 /* test bench */
 const lean=v=>{aim=v;top0();setTimeout(()=>aim=0,2600)};
@@ -455,9 +539,9 @@ $('tDay').onclick=()=>{if(player)return stop();if(!data)return;let n=0;top0();$(
 
 /* everything floats, each group on its own rhythm */
 function floatY(p){return Math.sin(performance.now()/620+p)*6}
-(()=>{const groups=[[0,'sun','rays','gl'],[1.2,'moon'],[3.4,'l0','l1','glow'],[0,'u'],[.5,'uv','inv'],[2,'c1'],[3.6,'c2'],[5,'c3'],[1,'.r2','.s2'],[0,'man'],[2.4,'dk','bolt']]
+(()=>{const groups=[[0,'sun','rays','gl'],[1.2,'moon'],[3.4,'l0','l1','glow'],[0,'u'],[.5,'uv','inv'],[2,'c1'],[3.6,'c2'],[5,'c3'],[1,'.r2','.s2'],[0,'man'],[2.4,'dk','bolt'],[.8,'tp'],[1.7,'tvn','tv','tvs','tvp'],[.3,'to','tos']]
  .map(([p,...ids])=>[p,ids.map(i=>i[0]=='.'?document.querySelector(i):$(i))]);
 document.querySelectorAll('.st').forEach((s,j)=>groups.push([j*2.1,[s]]));
-(function drift(){for(const[p,els]of groups){const y=floatY(p);for(const el of els)el.style.translate='0 '+(el.id=='man'?y*(1-melt):y)+'px'}requestAnimationFrame(drift)})()})();
+(function drift(){for(const[p,els]of groups){const y=floatY(p);for(const el of els)el.style.translate='0 '+(el.id=='man'?y*(1-melt):el.id=='gl'&&window.hatOn?y+17*(1-Math.min(1,gy)):y)+'px'}requestAnimationFrame(drift)})()})();
 
 </script></body></html>
