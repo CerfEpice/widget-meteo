@@ -134,7 +134,7 @@ footer a{color:inherit}
 </div>
 <div class="sc" id="v">
 <div class="u" id="uv"></div><img id=inv src="hd/inv.webp" style="left:24px;top:64px;width:280px;opacity:0" alt="Parapluie retourné">
-<img id="tvs" src="hd/k_br_swirl.webp" style="left:0px;top:40px;width:300px" alt=""><img id="tvp" src="hd/k_br_petals.webp" style="left:0px;top:40px;width:300px" alt=""><img id="tvn" src="hd/k_br_neutre.webp" style="left:0px;top:40px;width:300px" alt="Tokyo"><img id="tv" src="hd/k_br_vent.webp" style="left:6px;top:29px;width:324px" alt="Tokyo ébouriffé">
+<img id="tvs" src="hd/k_br_swirl.webp" style="left:20px;top:49px;width:291px" alt=""><img id="tvp" src="hd/k_br_petals.webp" style="left:20px;top:49px;width:291px" alt=""><img id="tvn" src="hd/k_br_neutre.webp" style="left:10px;top:53px;width:280px" alt="Tokyo"><img id="tv" src="hd/k_br_vent.webp" style="left:20px;top:49px;width:291px" alt="Tokyo ébouriffé">
 <img class=lf src="hd/leaf.webp" style="left:0;top:0;width:62px" alt="">
 <img class=lf src="hd/leaf2.webp" style="left:0;top:0;width:46px" alt="">
 <img class=lf src="hd/leaf.webp" style="left:0;top:0;width:54px" alt="">
@@ -499,15 +499,10 @@ function pet(){if(k=='g'){if(!done)$('act').click();return}
  for(let i=0;i<5;i++){const s=mk('span',stage,'left:'+(h[0]-12+(i-2)*34)+'px;top:'+(h[1]-h[2]*.7+Math.abs(i-2)*16)+'px;animation-delay:'+i*.12+'s;opacity:0','heart');s.textContent='\u2665';setTimeout(()=>s.remove(),2100)}}
 stage.addEventListener('pointerup',e=>{if(!down||down.far>14)return;const h=headOf(),[x,y]=at(e);
  if(k=='g'){const m=$('man').getBoundingClientRect();if(!done&&e.clientX>m.left+m.width*.15&&e.clientX<m.right-m.width*.15&&e.clientY>m.top+m.height*.15&&e.clientY<m.bottom-m.height*.08)pet();return}if(h&&Math.hypot(x-h[0],y-h[1])<h[2])pet()},true);
-/* Tokyo's advice, above the scene */
+/* Tokyo's little reactions, above the scene */
 const say=mk('div',stage,'');say.id='say';
-function advise(){if(petted)return;let t='';
- if(data){const H=data.hourly,c=data.current,i=travel&&travel.h!=null?travel.h:hourNow();
-  const feel=travel&&travel.h!=null?H.apparent_temperature[i]:travel?data.daily.temperature_2m_min[travel.d]:c.apparent_temperature;
-  const later=!travel&&!testing&&Math.max(...H.precipitation_probability.slice(i,i+12).map(x=>x||0))>=50;
-  t=k=='o'?'Orage ! On reste au chaud.':k=='g'?'\u00c9charpe obligatoire !':k=='p'?'Prends ton parapluie !':k=='v'?'Accroche-toi, \u00e7a souffle !':k=='n'?'Chut\u2026 je dors.'
-   :later?'Pluie plus tard : parapluie !':feel<=3?'\u00c9charpe et gants, \u00e7a pince !':feel<=12?'Mets une veste chaude.':feel>=26?'Pense \u00e0 boire de l\u2019eau.':k=='s'?'Belle journ\u00e9e, profite !':'Quelques nuages, rien de grave.'}
- if(say.textContent!=t)say.textContent=t}
+/* no advice any more: the bubble only shows when he reacts to a touch */
+function advise(){if(!petted&&say.textContent)say.textContent=''}
 /* the wind and the storm move him; he blows the clouds away */
 let blownAt=0;
 const face=(el,n)=>{const src='hd/k_'+n+'.webp';if(el.getAttribute('src')!=src)el.src=src};
