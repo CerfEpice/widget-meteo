@@ -109,6 +109,7 @@ body.w-n .bar,body.w-o .bar{background:#ffffff2e}
 .grid span{font-size:13px;font-weight:600;opacity:.7}
 footer{font-size:12px;font-weight:500;opacity:.6;text-align:center;margin-top:18px}
 footer a{color:inherit}
+#s{translate:0 13px}#c{translate:0 6px}#p{translate:0 14px}#v{translate:0 10px}#o{translate:0 32px}#n{translate:0 29px}
 </style></head><body class="w-s">
 <div id="sky"><i id="ss"></i><i id="sc"></i><i id="sp"></i><i id="sv"></i><i id="sg"></i><i id="so"></i><i id="sn"></i></div>
 <header><div><b id="title">Météo</b><span id="time">Je cherche ta météo…</span><button id="loc" hidden></button><small id="help" hidden>Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari</small></div><button id="try">Essai</button></header>
@@ -146,13 +147,13 @@ footer a{color:inherit}
 <img id=dk src="hd/dark.webp" style="left:10px;top:30px;width:280px" alt="Nuage d'orage">
 </div>
 <div class="sc" id="n">
- <img id="moon" src="hd/moon.webp" style="left:118px;top:34px;width:190px" alt="Lune">
+ <img id="moon" src="hd/tokyo_moon.webp" style="left:-29px;top:-56px;width:370px" alt="Lune">
  <img class="st" src="hd/star.webp" style="left:30px;top:78px;width:44px" alt="">
- <img class="st" src="hd/star.webp" style="left:104px;top:56px;width:26px" alt="">
+ <img class="st" src="hd/star.webp" style="left:38px;top:22px;width:26px" alt="">
  <img class="st" src="hd/star.webp" style="left:224px;top:206px;width:30px" alt="">
- <div id="glow" style="position:absolute;left:-30px;top:80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#ffc76699,#ffc76600 68%);opacity:0;transition:opacity .6s"></div>
- <img id="l0" src="hd/lamp0.webp" style="left:12px;top:110px;width:200px" alt="Lanterne">
- <img id="l1" src="hd/lamp1.webp" style="left:12px;top:110px;width:200px;opacity:0;transition:opacity .45s" alt="">
+ <div id="glow" style="position:absolute;left:-34px;top:98px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#ffc76699,#ffc76600 68%);opacity:0;transition:opacity .6s"></div>
+ <img id="l0" src="hd/lamp0.webp" style="left:14px;top:146px;width:164px" alt="Lanterne">
+ <img id="l1" src="hd/lamp1.webp" style="left:14px;top:146px;width:164px;opacity:0;transition:opacity .45s" alt="">
 </div>
 <div id="flash"></div>
 <canvas id="fx" width="1260" height="1621"></canvas>
@@ -257,7 +258,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.033);last=now;
   c.strokeStyle=(k=='o'?'rgba(190,210,255,':'rgba(74,112,214,')+d.a*rain+')';c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x-d.l*.09,d.y+d.l);c.stroke()}
  if(night>.01)for(const d of dots){c.fillStyle='rgba(255,255,255,'+night*(.35+.4*Math.sin(now/500+d.p))+')';c.beginPath();c.arc(d.x,d.y,d.r,0,7);c.fill()}
  extra(now,dt);
- water(dt,i,Math.sin(now/900)*2.5);
+ water(dt,i,Math.sin(now/900)*2.5+floatY(0)+14);
  requestAnimationFrame(frame)}
 const ID={soleil:'s',nuages:'c',pluie:'p',vent:'v',neige:'g',orage:'o',nuit:'n'},ORDER=['s','c','p','v','g','o','n'];
 const WORD={s:'Grand soleil',c:'Nuageux',p:'Pluie',v:'Vent fort',g:'Neige',o:'Orage',n:'Nuit claire'};
@@ -438,7 +439,7 @@ function tick(now){const dt=Math.min((now-prev)/1000,.033);prev=now;
  tilt+=((aim||sensed)-tilt)*Math.min(1,dt*5);
  if(Math.abs(tilt)>.02){for(const d of drops)d.x=(d.x+tilt*170*dt+340)%340;for(const d of hits)d.x=(d.x+tilt*120*dt+300)%300;for(const f of flakes)f.x=(f.x+tilt*90*dt+300)%300}
  jolt*=Math.pow(.05,dt);
- const sc=$(k);sc.style.translate=(tilt*20+Math.sin(now/40)*14*jolt)+'px 0';sc.style.rotate=(tilt*7)+'deg';
+ const sc=$(k);sc.style.translate=(tilt*20+Math.sin(now/40)*14*jolt)+'px '+({s:13,c:6,p:14,v:10,o:32,n:29}[k]||0)+'px';sc.style.rotate=(tilt*7)+'deg';
  spinV*=Math.pow(.3,dt);spin=(spin+spinV*dt)%360;$('rays').style.rotate=spin+'deg';
  gustV+=(-gust*30-gustV*5)*dt;gust+=gustV*dt;q('.lf').forEach((l,i)=>l.style.translate=(gust*(1+i*.3)+tilt*60)+'px 0');
  drawGlass(dt);listen(dt,now);requestAnimationFrame(tick)}
@@ -451,5 +452,12 @@ $('tLeft').onclick=()=>lean(-1);$('tRight').onclick=()=>lean(1);
 $('tGlass').onclick=()=>{if(!wet()&&!snowy()){stop();travel=null;testing='p';scene('p')}top0();for(let i=0;i<24;i++)addStuck()};
 $('tDay').onclick=()=>{if(player)return stop();if(!data)return;let n=0;top0();$('tDay').textContent='Arrêter';toHour(0);player=setInterval(()=>{if(++n>23){stop();go(null)}else toHour(n)},700)};
 })();
+
+/* everything floats, each group on its own rhythm */
+function floatY(p){return Math.sin(performance.now()/620+p)*6}
+(()=>{const groups=[[0,'sun','rays','gl'],[1.2,'moon'],[3.4,'l0','l1','glow'],[0,'u'],[.5,'uv','inv'],[2,'c1'],[3.6,'c2'],[5,'c3'],[1,'.r2','.s2'],[0,'man'],[2.4,'dk','bolt']]
+ .map(([p,...ids])=>[p,ids.map(i=>i[0]=='.'?document.querySelector(i):$(i))]);
+document.querySelectorAll('.st').forEach((s,j)=>groups.push([j*2.1,[s]]));
+(function drift(){for(const[p,els]of groups){const y=floatY(p);for(const el of els)el.style.translate='0 '+(el.id=='man'?y*(1-melt):y)+'px'}requestAnimationFrame(drift)})()})();
 
 </script></body></html>
