@@ -118,17 +118,17 @@ footer a{color:inherit}
 <div class="bg" id="bc"></div><div class="bg" id="bv"></div><div class="bg" id="bg"></div><div class="bg" id="bo"></div>
 <canvas width="1260" height="1621"></canvas>
 <div class="sc" id="s">
- <img id="rays" src="hd/rays.webp" style="left:20px;top:45px;width:260px" alt="">
- <img id="sun" src="hd/sunbody.webp" style="left:20px;top:45px;width:260px" alt="Soleil">
+ <img id="rays" src="hd/tokyo_rays.webp" style="left:20px;top:45px;width:260px" alt="">
+ <img id="sun" src="hd/tokyo_happy.webp" style="left:20px;top:45px;width:260px" alt="Soleil">
  <img id="gl" src="hd/glasses.webp" style="left:56px;top:77px;width:188px" alt="Lunettes">
 </div>
 <div class="sc" id="p"><div class="u" id="u" role="img" aria-label="Parapluie"></div></div>
 <div class="sc" id="c" style="touch-action:pan-y">
-<img class="r2" src="hd/rays.webp" style="left:50px;top:66px;width:200px" alt="">
- <img class="s2" src="hd/sunbody.webp" style="left:50px;top:66px;width:200px" alt="Soleil">
- <img id=c1 src="hd/cloud.webp" style="left:-22px;top:52px;width:200px" alt="Nuage">
-<img id=c2 src="hd/cloud.webp" style="left:96px;top:100px;width:240px" alt="">
-<img id=c3 src="hd/cloud.webp" style="left:0;top:150px;width:200px" alt="">
+<img class="r2" src="hd/tokyo_rays.webp" style="left:45px;top:14px;width:210px" alt="">
+ <img class="s2" src="hd/tokyo_grumpy.webp" style="left:45px;top:14px;width:210px" alt="Soleil">
+ <img id=c1 src="hd/cloud.webp" style="left:-22px;top:104px;width:200px" alt="Nuage">
+<img id=c2 src="hd/cloud.webp" style="left:96px;top:128px;width:240px" alt="">
+<img id=c3 src="hd/cloud.webp" style="left:0;top:176px;width:200px" alt="">
 </div>
 <div class="sc" id="v">
 <div class="u" id="uv"></div><img id=inv src="hd/inv.webp" style="left:24px;top:64px;width:280px;opacity:0" alt="Parapluie retourné">
@@ -247,7 +247,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.033);last=now;
  const bob=Math.sin(now/1100)*3;
  $('sun').style.transform='translateY('+bob+'px)';
  $('rays').style.transform='translateY('+bob+'px) rotate('+now/160%360+'deg)';
- $('gl').style.transform='translateY('+(bob-48+62*gy)+'px) rotate('+(-9*(1-gy))+'deg)';
+ $('gl').style.transform='translateY('+(bob-48+52*gy)+'px) rotate('+(-9*(1-gy))+'deg)';
  $('moon').style.transform='translateY('+Math.sin(now/1500)*4+'px) rotate('+Math.sin(now/2100)*3+'deg)';
  document.querySelectorAll('.st').forEach((s,j)=>s.style.transform='scale('+(.85+.15*Math.sin(now/600+j*2))+') rotate('+Math.sin(now/900+j)*12+'deg)');
  
