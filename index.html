@@ -296,5 +296,5 @@ function locate(){const paris=()=>load(48.86,2.35,true);
 $('try').onclick=()=>{const i=testing?ORDER.indexOf(testing):-1;testing=ORDER[i+1]||null;scene(testing||(data?realKey():'s'))};
 const asked=ID[new URLSearchParams(location.search).get('s')];testing=asked||null;
 scene(asked||'s');requestAnimationFrame(frame);
-locate();setInterval(locate,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
+locate();setTimeout(()=>{if(!data)load(48.86,2.35,true)},9000);setInterval(locate,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
 </script></body></html>
