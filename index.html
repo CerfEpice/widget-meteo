@@ -455,8 +455,8 @@ mk('style',document.head,'').textContent=`
 .zz{position:absolute;pointer-events:none;opacity:0;animation:zz 3.6s ease-out infinite}
 @keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.45)}18%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(16px,-66px) scale(1.15)}}
 #n.awake .zz{animation-play-state:paused;visibility:hidden}
-#say{position:absolute;left:50%;top:17px;transform:translateX(-50%);z-index:5;white-space:nowrap;background:#fff;color:#14161b;font-size:15px;font-weight:700;padding:7px 14px;border-radius:18px;box-shadow:0 4px 14px #0b102a26;pointer-events:none}
-#say:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+#say{position:absolute;left:50%;top:17px;transform:translateX(-50%);z-index:5;white-space:nowrap;color:#14161b;font-size:15px;font-weight:800;padding:11px 19px 13px;border-radius:999px;background:linear-gradient(#fff 55%,#eaeefa);box-shadow:inset 0 -4px 6px #8f9cc44d,inset 0 2px 2px #fff,0 7px 16px #0b102a40;pointer-events:none;transition:top .35s}
+#say:after{content:'';position:absolute;left:50%;bottom:-13px;margin-left:-4px;width:18px;height:16px;background:#eaeefa;clip-path:path('M0 0 H18 C11 3 9 9 10 16 C3 12 0 6 0 0 Z')}
 #say:empty{display:none}
 .lid{position:absolute;width:36px;height:30px;opacity:0;pointer-events:none;transition:opacity .15s}
 .heart{position:absolute;z-index:6;pointer-events:none;font-size:24px;color:#ff5c8a;animation:heart 1.3s ease-out forwards}
@@ -530,7 +530,9 @@ function moods(){const now=performance.now();
  $('to').style.transform='translate('+tr+'px,'+(-Math.sin(Math.PI*Math.min(1,z/420))*22*(z<420?1:0))+'px)';
  $('tod').style.transform=$('to').style.transform;$('tod').style.translate=$('to').style.translate;
  $('tos').style.transform='translate('+Math.sin(now/45)*3+'px,0)';}
-function seasons(){moods();dress();advise();
+/* the bubble sits just above his head; a hat sends it back up */
+const SAY={s:62,c:26,p:40,v:74,g:62,o:204,n:78};
+function seasons(){moods();dress();advise();say.style.top=(window.hatOn?17:SAY[k]||17)+'px';
  for(const w of wears){w.box.style.transform=w.host.style.transform;w.box.style.translate=w.host.style.translate}
  manHat.style.translate='0 '+melt*120+'px';if(melt>.02)for(const l of lids)l.style.opacity=0;
  requestAnimationFrame(seasons)}
