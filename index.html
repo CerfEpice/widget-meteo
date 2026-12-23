@@ -110,7 +110,7 @@ body.w-n .bar,body.w-o .bar{background:#ffffff2e}
 footer{font-size:12px;font-weight:500;opacity:.6;text-align:center;margin-top:18px}
 footer a{color:inherit}
 #s{translate:0 13px}#c{translate:0 6px}#p{translate:0 14px}#v{translate:0 10px}#o{translate:0 32px}#n{translate:0 29px}
-#uv,#inv{display:none}#u{margin-top:-48px}.zz{filter:drop-shadow(0 0 1.5px #fff)}
+#uv,#inv{display:none}#u{margin-top:-48px;z-index:2}.zz{filter:drop-shadow(0 0 1.5px #fff)}
 </style></head><body class="w-s">
 <div id="sky"><i id="ss"></i><i id="sc"></i><i id="sp"></i><i id="sv"></i><i id="sg"></i><i id="so"></i><i id="sn"></i></div>
 <header><div><b id="title">Météo</b><span id="time">Je cherche ta météo…</span><button id="loc" hidden></button><small id="help" hidden>Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari</small></div><button id="try">Essai</button></header>
@@ -124,7 +124,7 @@ footer a{color:inherit}
  <img id="sun" src="hd/k_sun_neutre.webp" style="left:30px;top:50px;width:240px" alt="Soleil">
  <img id="gl" src="hd/glasses.webp" style="left:56px;top:77px;width:188px" alt="Lunettes">
 </div>
-<div class="sc" id="p"><div class="u" id="u" role="img" aria-label="Parapluie"></div><img id="tp" src="hd/k_br_pluie.webp" style="left:68px;top:157px;width:164px" alt="Tokyo sous la pluie"></div>
+<div class="sc" id="p"><div class="u" id="u" role="img" aria-label="Parapluie"></div><img id="tp" src="hd/k_br_pluie.webp" style="left:62px;top:134px;width:170px" alt="Tokyo sous la pluie"></div>
 <div class="sc" id="c" style="touch-action:pan-y">
 <img class="r2" src="hd/k_sun_rays.webp" style="left:50px;top:16px;width:200px" alt="">
  <img class="s2" src="hd/k_sun_colere.webp" style="left:50px;top:16px;width:200px" alt="Soleil">
@@ -489,14 +489,16 @@ function headOf(){const r=el=>el.getBoundingClientRect(),s=r(stage),at_=(el,fy,f
  if(h)return at_(h[0][0]=='.'?faces[1].el:$(h[0]),h[1],h[2]);
  return k=='g'&&melt<.05?at_($('man'),.45,.34):null}
 function unpet(){petted=0;for(const f of faces)f.el.src=f.normal;for(const l of lids)l.style.opacity=0;$('n').classList.remove('awake');advise()}
-function pet(){const h=headOf();if(!h)return;clearTimeout(petTimer);petted=1;petTimer=setTimeout(unpet,2200);
+function pet(){if(k=='g'){if(!done)$('act').click();return}
+ const h=headOf();if(!h)return;clearTimeout(petTimer);petted=1;petTimer=setTimeout(unpet,2200);
  for(const f of faces)f.el.src=f.pet;
  if(k=='s'&&!done)faces[0].el.src=faces[0].normal; /* glasses up: he stays neutral */
  if(k=='g')for(const l of lids)l.style.opacity=1;
  if(k=='n'){$('say').textContent='Mmh\u2026 je dormais.';return}
  $('say').textContent='Prrrr\u2026';purr();
  for(let i=0;i<5;i++){const s=mk('span',stage,'left:'+(h[0]-12+(i-2)*34)+'px;top:'+(h[1]-h[2]*.7+Math.abs(i-2)*16)+'px;animation-delay:'+i*.12+'s;opacity:0','heart');s.textContent='\u2665';setTimeout(()=>s.remove(),2100)}}
-stage.addEventListener('pointerup',e=>{if(!down||down.far>14)return;const h=headOf(),[x,y]=at(e);if(h&&Math.hypot(x-h[0],y-h[1])<h[2])pet()},true);
+stage.addEventListener('pointerup',e=>{if(!down||down.far>14)return;const h=headOf(),[x,y]=at(e);
+ if(k=='g'){const m=$('man').getBoundingClientRect();if(!done&&e.clientX>m.left+m.width*.15&&e.clientX<m.right-m.width*.15&&e.clientY>m.top+m.height*.15&&e.clientY<m.bottom-m.height*.08)pet();return}if(h&&Math.hypot(x-h[0],y-h[1])<h[2])pet()},true);
 /* Tokyo's advice, above the scene */
 const say=mk('div',stage,'');say.id='say';
 function advise(){if(petted)return;let t='';
@@ -518,6 +520,7 @@ function moods(){const now=performance.now();
  const boom=k=='o'&&now-zap<1400;
  if(!petted)face($('to'),boom?'br_pluie':'br_peur');
  $('tod').style.visibility=boom?'':'hidden';
+ $('tp').style.transform=$('u').style.transform.split(' rotate')[0];
  const push=k=='v'?lean:0,w=Math.sin(now/70)*1.2+Math.sin(now/310)*2.4;
   /* calm and combed at rest; the gust ruffles him */
  const wild=done&&k=='v'||Math.abs(push)>.12||Math.abs(gust)>6;
@@ -551,7 +554,7 @@ $('tDay').onclick=()=>{if(player)return stop();if(!data)return;let n=0;top0();$(
 
 /* everything floats, each group on its own rhythm */
 function floatY(p){return Math.sin(performance.now()/620+p)*6}
-(()=>{const groups=[[0,'sun','rays','gl'],[1.2,'moon'],[3.4,'l0','l1','glow'],[0,'u'],[.5,'uv','inv'],[2,'c1'],[3.6,'c2'],[5,'c3'],[1,'.r2','.s2'],[2.4,'dk','bolt'],[.8,'tp'],[1.7,'tvn','tv','tvs','tvp'],[.3,'to','tos','tod']]
+(()=>{const groups=[[0,'sun','rays','gl'],[1.2,'moon'],[3.4,'l0','l1','glow'],[0,'u','tp'],[.5,'uv','inv'],[2,'c1'],[3.6,'c2'],[5,'c3'],[1,'.r2','.s2'],[2.4,'dk','bolt'],[1.7,'tvn','tv','tvs','tvp'],[.3,'to','tos','tod']]
  .map(([p,...ids])=>[p,ids.map(i=>i[0]=='.'?document.querySelector(i):$(i))]);
 document.querySelectorAll('.st').forEach((s,j)=>groups.push([j*2.1,[s]]));
 (function drift(){for(const[p,els]of groups){const y=floatY(p);for(const el of els)el.style.translate='0 '+(el.id=='man'?y*(1-melt):el.id=='gl'&&window.hatOn?y+17*(1-Math.min(1,gy)):y)+'px'}requestAnimationFrame(drift)})()})();
